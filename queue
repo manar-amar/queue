@@ -1,0 +1,213 @@
+1-Array-based Queue (Fixed Size)
+class ArrayQueue {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.data = new Array(capacity);
+    this.front = 0;
+    this.rear = -1;
+    this.size = 0;
+  }
+
+  1-a **enqueue(element) {
+    if (this.size === this.capacity) {
+      throw new Error("Queue is full");
+    }
+    this.rear = (this.rear + 1) % this.capacity;
+    this.data[this.rear] = element;
+    this.size++;
+  }
+
+  1-b **dequeue() {
+    if (this.isEmpty()) {
+      throw new Error("Queue is empty");
+    }
+    const value = this.data[this.front];
+    this.front = (this.front + 1) % this.capacity;
+    this.size--;
+    return value;
+  }
+
+  1-c **peek() {
+    if (this.isEmpty()) return null;
+    return this.data[this.front];
+  }
+
+  1-d **isEmpty() {
+    return this.size === 0;
+  }
+}
+
+
+
+2-Linked List-based Queue (Dynamic Size)
+
+
+2-a **class Node {
+  constructor(value) {
+    this.value = value;
+    this.next = null;
+  }
+}
+class LinkedListQueue {
+  constructor() {
+    this.front = null;
+    this.rear = null;
+  }
+
+
+2-b **enqueue(element) {
+    const newNode = new Node(element);
+
+    if (this.rear) {
+      this.rear.next = newNode;
+    }
+    this.rear = newNode;
+
+    if (!this.front) {
+      this.front = newNode;
+    }
+  }
+
+ 2-c**  dequeue() {
+    if (this.isEmpty()) {
+      throw new Error("Queue is empty");
+    }
+
+    const value = this.front.value;
+    this.front = this.front.next;
+
+    if (!this.front) {
+      this.rear = null;
+    }
+
+    return value;
+  }
+
+  2-c**peek() {
+    return this.isEmpty() ? null : this.front.value;
+  }
+
+ 2-d ** isEmpty() {
+    return this.front === null;
+  }
+}
+3. Priority Queue Implementations
+
+3-a **Min-Heap Priority Queue
+class MinHeapPriorityQueue {
+  constructor() {
+    this.heap = [];
+  }
+
+  getParent(i) { return Math.floor((i - 1) / 2); }
+  getLeft(i) { return 2 * i + 1; }
+  getRight(i) { return 2 * i + 2; }
+
+  swap(i, j) {
+    [this.heap[i], this.heap[j]] = [this.heap[j], this.heap[i]];
+  }
+
+  insert(element) {
+    this.heap.push(element);
+    this.heapifyUp(this.heap.length - 1);
+  }
+
+  heapifyUp(i) {
+    while (i > 0 && this.heap[i] < this.heap[this.getParent(i)]) {
+      this.swap(i, this.getParent(i));
+      i = this.getParent(i);
+    }
+  }
+
+  extractMin() {
+    if (this.isEmpty()) throw new Error("Heap is empty");
+
+    const min = this.heap[0];
+    const end = this.heap.pop();
+
+    if (this.heap.length > 0) {
+      this.heap[0] = end;
+      this.heapifyDown(0);
+    }
+
+    return min;
+  }
+
+  heapifyDown(i) {
+    let smallest = i;
+
+    const left = this.getLeft(i);
+    const right = this.getRight(i);
+
+    if (left < this.heap.length && this.heap[left] < this.heap[smallest]) {
+      smallest = left;
+    }
+
+    if (right < this.heap.length && this.heap[right] < this.heap[smallest]) {
+      smallest = right;
+    }
+
+    if (smallest !== i) {
+      this.swap(i, smallest);
+      this.heapifyDown(smallest);
+    }
+  }
+
+  peekMin() {
+    return this.isEmpty() ? null : this.heap[0];
+  }
+
+  isEmpty() {
+    return this.heap.length === 0;
+  }
+}
+
+
+Ordered Array-based Priority Queue
+class OrderedArrayPriorityQueue {
+  constructor() {
+    this.data = [];
+  }
+
+  insert(element) {
+    let i = 0;
+
+    while (i < this.data.length && this.data[i] <= element) {
+      i++;
+    }
+
+    this.data.splice(i, 0, element);
+  }
+
+  extractMin() {
+    if (this.isEmpty()) {
+      throw new Error("Priority queue is empty");
+    }
+    return this.data.shift();
+  }
+
+  peekMin() {
+    return this.isEmpty() ? null : this.data[0];
+  }
+
+  isEmpty() {
+    return this.data.length === 0;
+  }
+}
+3. Edge Case Handling Covered
+
+✔ Queue full (array-based)
+✔ Dequeue from empty queue
+✔ ExtractMin from empty heap/array
+✔ Peek on empty structures
+✔ Dynamic resizing (linked list queue)
+
+4. Key Trade-offs (Important Insight)
+Queue:
+Array Queue → fast but fixed size
+Linked List Queue → flexible but extra memory per node
+Priority Queue:
+Min Heap → best overall (O(log n) insert/remove)
+Ordered Array → slow insert (O(n)), fast removal (O(1))
+tions step-by-step
+or convert this into a coding interview cheat sheet
